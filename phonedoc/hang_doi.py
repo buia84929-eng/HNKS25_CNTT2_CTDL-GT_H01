@@ -13,8 +13,8 @@ class Node:
 
 class LinkedQueue:
     def __init__(self):
-        self.head = None    # node đầu hàng (máy sắp được kiểm tra)
-        self.tail = None    # node cuối hàng (máy vừa đến)
+        self.head = None
+        self.tail = None
         self._size = 0
 
     def is_empty(self):
@@ -28,7 +28,7 @@ class LinkedQueue:
         return self.head.value
 
     def to_list(self):
-        """Có sẵn. Trả về list các giá trị từ đầu đến cuối hàng (dùng khi chạy thử)."""
+        """Có sẵn. Trả về list các giá trị từ đầu đến cuối hàng."""
         ket_qua = []
         current = self.head
         while current is not None:
@@ -40,24 +40,29 @@ class LinkedQueue:
         """Thêm value vào cuối hàng trong O(1)."""
         # HOAN_THIEN - đã sửa
         new_node = Node(value)
+
         if self.is_empty():
             self.head = self.tail = new_node
-        else :
+        else:
             self.tail.next = new_node
             self.tail = new_node
-            self._size += 1
+
+        self._size += 1
 
     def dequeue(self):
-        """Lấy và trả về giá trị ở đầu hàng trong O(1). Hàng rỗng báo IndexError("hàng đợi rỗng")
-        (gọi self.peek() hoặc chép dòng raise trong peek() đều được)."""
+        """Lấy và trả về giá trị ở đầu hàng trong O(1)."""
         # HOAN_THIEN - đã sửa
         if self.is_empty():
             raise IndexError("hàng đợi rỗng")
 
         value = self.head.value
-        self._size += 1
+        self.head = self.head.next
+        self._size -= 1
+
         if self.head is None:
             self.tail = None
+
+        return value
 
     def size(self):
         """Trả về số phần tử trong hàng, O(1)."""
@@ -67,5 +72,28 @@ class LinkedQueue:
     def roi_hang(self, value):
         """PHA 2 (Mục 4.6). Máy có mã bảo hành value rời hàng: bỏ node đầu tiên có giá trị value.
         Có thì trả True, không có thì trả False và hàng giữ nguyên."""
-        # PHA_2
-        pass
+        # PHA_2 - đã hoàn thiện
+        current = self.head
+        prev = None
+
+        while current is not None:
+            if current.value == value:
+
+                # Xóa máy ở đầu hàng
+                if prev is None:
+                    self.head = current.next
+                else:
+                    # Xóa máy ở giữa hoặc cuối hàng
+                    prev.next = current.next
+
+                # Cập nhật tail nếu xóa máy cuối
+                if current is self.tail:
+                    self.tail = prev
+
+                self._size -= 1
+                return True
+
+            prev = current
+            current = current.next
+
+        return False

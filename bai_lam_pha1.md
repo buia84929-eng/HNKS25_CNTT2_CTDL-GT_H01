@@ -3,7 +3,7 @@
 - **Mã đề:** 10
 - **Họ tên:** Bùi Nguyễn Thanh An
 - **Lớp:** CNTT2
-- **Link repository:**
+- **Link repository:** https://github.com/buia84929-eng/HNKS25_CNTT2_CTDL-GT_H01.git
 - **Hệ điều hành (Windows/macOS):** Windows 11
 - **Phiên bản Python (gõ `python --version`):** Python 3.12.10
 
